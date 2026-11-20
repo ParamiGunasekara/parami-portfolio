@@ -1,6 +1,9 @@
 
 import { useState } from 'react'
 import './App.css'
+
+import Hero from './components/Hero'
+import Projects from './components/Projects'
 import Leadership from './components/Leadership'
 import Achievements from './components/Achievements'
 
@@ -9,24 +12,22 @@ function App() {
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(
-        'paramih36@gmail.com'
-      )
+      await navigator.clipboard.writeText('paramih36@gmail.com')
       setCopyStatus('Email copied!')
     } catch {
-      setCopyStatus('Please copy the address manually.')
+      setCopyStatus('Unable to copy email.')
     }
   }
 
   return (
     <div className="portfolio">
 
-      {/* Navigation Bar */}
+      {/* Navigation */}
+
       <nav className="navbar">
 
         <a href="#home" className="logo">
-          <span className="logo-symbol">{">_"}</span>
-
+          <span className="logo-symbol">{'>_'}</span>
           <span className="logo-name">
             parami<span>.dev</span>
           </span>
@@ -46,60 +47,11 @@ function App() {
       </nav>
 
       {/* Hero Section */}
-      <main id="home" className="hero">
 
-        <div className="hero-content">
+      <Hero />
 
-          <p className="greeting">HELLO, I'M</p>
+      {/* About Section */}
 
-          <h1>
-            Parami <span>Gunasekara.</span>
-          </h1>
-
-          <h2>
-            IIT Undergraduate
-            <br />
-            DevOps & Cloud Enthusiast
-          </h2>
-
-          <p className="hero-description">
-            Passionate about cloud technologies, automation,
-            and building reliable systems. Currently learning
-            and exploring the world of DevOps.
-          </p>
-
-          <div className="hero-buttons">
-
-            <a
-              href="#skills"
-              className="primary-button"
-            >
-              Explore My Skills
-            </a>
-
-            <a
-              href="https://github.com/ParamiGunasekara"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="secondary-button"
-            >
-              GitHub Profile
-            </a>
-
-          </div>
-        </div>
-
-        <div className="hero-image-container">
-          <img
-            src="/images/profile.jpeg"
-            alt="Parami Gunasekara"
-            className="hero-image"
-          />
-        </div>
-
-      </main>
-
-      {/* About Me Section */}
       <section id="about" className="about-section">
 
         <p className="section-label">
@@ -115,57 +67,56 @@ function App() {
           <div className="about-text">
 
             <p>
-              I'm an Industrial Information Technology
-              undergraduate at Uva Wellassa University of
-              Sri Lanka, with an interest in DevOps and
-              cloud technologies.
+              I'm an Industrial Information Technology undergraduate
+              at Uva Wellassa University of Sri Lanka, with an interest
+              in DevOps and cloud technologies.
             </p>
 
             <p>
-              I'm currently learning about automation,
-              containerization, CI/CD, and cloud
-              infrastructure while developing my
+              I'm currently learning about automation, containerization,
+              CI/CD, and cloud infrastructure while developing my
               technical and problem-solving skills.
             </p>
 
           </div>
 
-          {/* Education Card */}
           <div className="education-info">
 
             <div className="education-header">
 
               <div className="education-icon">
+
                 <svg
-                  width="28"
-                  height="28"
+                  width="26"
+                  height="26"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.6"
+                  strokeWidth="1.7"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M22 10L12 5L2 10L12 15L22 10Z" />
-                  <path d="M6 12V17C9 20 15 20 18 17V12" />
-                  <path d="M22 10V16" />
+                  <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+                  <path d="M6 12v5c4 3 8 3 12 0v-5" />
+                  <path d="M22 10v6" />
                 </svg>
+
               </div>
 
               <h3>Education</h3>
 
             </div>
 
-            <h4 className="education-degree">
+            <p className="education-degree">
               BSc (Hons) in Industrial Information Technology
-            </h4>
+            </p>
 
             <p className="education-university">
               Uva Wellassa University of Sri Lanka
             </p>
 
-            <div className="education-divider"></div>
+            <div className="education-divider" />
 
             <div className="education-graduation">
               <span>Expected Graduation</span>
@@ -179,6 +130,7 @@ function App() {
       </section>
 
       {/* Skills Section */}
+
       <section id="skills" className="skills-section">
 
         <p className="section-label">
@@ -205,8 +157,8 @@ function App() {
             'SQL & Databases',
           ].map((skill) => (
 
-            <div className="skill-card" key={skill}>
-              <span className="skill-dot"></span>
+            <div key={skill} className="skill-card">
+              <span className="skill-dot" />
               {skill}
             </div>
 
@@ -216,7 +168,12 @@ function App() {
 
       </section>
 
+      {/* Projects Workspace */}
+
+      <Projects />
+
       {/* Certifications Section */}
+
       <section
         id="certifications"
         className="certifications-section"
@@ -232,56 +189,42 @@ function App() {
 
         <div className="certifications-grid">
 
-          {/* Microservices Certificate */}
           <div className="certificate-card">
 
-            <p className="certificate-category">
+            <span className="certificate-category">
               DEVOPS
-            </p>
+            </span>
 
-            <h3>
-              DevOps Foundations: Microservices
-            </h3>
+            <h3>DevOps Foundations: Microservices</h3>
 
-            <p className="certificate-provider">
-              LinkedIn Learning
-            </p>
+            <p>LinkedIn Learning</p>
 
-            <p className="certificate-date">
-              July 2026
-            </p>
+            <p>July 2026</p>
 
             <a
               href="/certificates/devops-microservices.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="certificate-button"
             >
               View Certificate ↗
             </a>
 
           </div>
 
-          {/* Kubernetes Certificate */}
           <div className="certificate-card">
 
-            <p className="certificate-category">
+            <span className="certificate-category">
               KUBERNETES
-            </p>
+            </span>
 
-            <h3>
-              Kubernetes From 10000 Feet
-            </h3>
+            <h3>Kubernetes From 10000 Feet</h3>
 
-            <p className="certificate-provider">
-              CoDeKu DevOps Academy
-            </p>
+            <p>CoDeKu DevOps Academy</p>
 
             <a
               href="/certificates/kubernetes-fundamentals.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="certificate-button"
             >
               View Certificate ↗
             </a>
@@ -292,13 +235,16 @@ function App() {
 
       </section>
 
-      {/* Leadership & Engagement Section */}
+      {/* Leadership Section */}
+
       <Leadership />
 
-      {/* Achievements & Competitions Section */}
+      {/* Achievements Section */}
+
       <Achievements />
 
       {/* Contact Section */}
+
       <section id="contact" className="contact-section">
 
         <p className="section-label">
@@ -311,26 +257,31 @@ function App() {
 
         <p className="contact-description">
           I'm always interested in learning opportunities,
-          collaborations, and connecting with people in
-          technology. Feel free to reach out!
+          collaborations, and connecting with people in technology.
+          Feel free to reach out!
         </p>
 
         <div className="contact-links">
 
           {/* Email */}
+
           <div className="contact-card email-card">
 
             <a
+              className="email-main-link"
               href="https://mail.google.com/mail/?view=cm&fs=1&to=paramih36%40gmail.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="email-main-link"
             >
+
               <span className="contact-icon">✉</span>
-              <span>Email</span>
+
+              <h3>Email</h3>
+
               <span className="email-address">
                 paramih36@gmail.com
               </span>
+
             </a>
 
             <div className="email-actions">
@@ -339,14 +290,12 @@ function App() {
                 href="https://mail.google.com/mail/?view=cm&fs=1&to=paramih36%40gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="email-action-button"
               >
                 Send Email ↗
               </a>
 
               <button
                 type="button"
-                className="email-action-button"
                 onClick={copyEmail}
               >
                 Copy
@@ -354,16 +303,14 @@ function App() {
 
             </div>
 
-            <span
-              className="copy-status"
-              role="status"
-            >
+            <span className="copy-status" role="status">
               {copyStatus}
             </span>
 
           </div>
 
           {/* GitHub */}
+
           <a
             href="https://github.com/ParamiGunasekara"
             target="_blank"
@@ -371,10 +318,12 @@ function App() {
             className="contact-card"
           >
             <span className="contact-icon">⌘</span>
-            <span>GitHub</span>
+            <h3>GitHub</h3>
+            <p>View my repositories</p>
           </a>
 
           {/* LinkedIn */}
+
           <a
             href="https://www.linkedin.com/in/hansikaparami"
             target="_blank"
@@ -382,45 +331,38 @@ function App() {
             className="contact-card"
           >
             <span className="contact-icon">in</span>
-            <span>LinkedIn</span>
+            <h3>LinkedIn</h3>
+            <p>Let's connect</p>
           </a>
 
           {/* Medium */}
+
           <a
             href="https://medium.com/@paramih36"
             target="_blank"
             rel="noopener noreferrer"
             className="contact-card"
           >
+
             <span className="contact-icon">
+
               <svg
-                width="29"
-                height="29"
+                width="28"
+                height="28"
                 viewBox="0 0 24 24"
                 fill="currentColor"
                 aria-hidden="true"
               >
-                <ellipse
-                  cx="6"
-                  cy="12"
-                  rx="6"
-                  ry="6"
-                />
-                <ellipse
-                  cx="16"
-                  cy="12"
-                  rx="3.5"
-                  ry="5.8"
-                />
-                <ellipse
-                  cx="22.4"
-                  cy="12"
-                  rx="1.3"
-                  ry="5.3"
-                />
+                <ellipse cx="6" cy="12" rx="5" ry="5" />
+                <ellipse cx="16" cy="12" rx="3" ry="5" />
+                <ellipse cx="22" cy="12" rx="1" ry="4.5" />
               </svg>
+
             </span>
-            <span>Medium</span>
+
+            <h3>Medium</h3>
+            <p>Read my articles</p>
+
           </a>
 
         </div>
@@ -428,6 +370,7 @@ function App() {
       </section>
 
       {/* Footer */}
+
       <footer className="footer">
         <p>
           © {new Date().getFullYear()} Parami Gunasekara.
