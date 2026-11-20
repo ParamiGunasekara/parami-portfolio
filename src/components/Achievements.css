@@ -317,3 +317,29 @@
     transform: none;
   }
 }
+/* Fix achievement cards alignment */
+
+.achievements-grid {
+  align-items: stretch;
+}
+
+.achievement-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.achievement-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.achievement-description {
+  margin-bottom: 28px;
+}
+
+.achievement-organizer {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #393047;
+}

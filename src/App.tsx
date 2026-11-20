@@ -6,6 +6,7 @@ import Hero from './components/Hero'
 import Projects from './components/Projects'
 import Leadership from './components/Leadership'
 import Achievements from './components/Achievements'
+import Certifications from './components/Certifications'
 
 function App() {
   const [copyStatus, setCopyStatus] = useState('')
@@ -174,66 +175,7 @@ function App() {
 
       {/* Certifications Section */}
 
-      <section
-        id="certifications"
-        className="certifications-section"
-      >
-
-        <p className="section-label">
-          MY LEARNING JOURNEY
-        </p>
-
-        <h2 className="section-title">
-          My <span>Certifications.</span>
-        </h2>
-
-        <div className="certifications-grid">
-
-          <div className="certificate-card">
-
-            <span className="certificate-category">
-              DEVOPS
-            </span>
-
-            <h3>DevOps Foundations: Microservices</h3>
-
-            <p>LinkedIn Learning</p>
-
-            <p>July 2026</p>
-
-            <a
-              href="/certificates/devops-microservices.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View Certificate ↗
-            </a>
-
-          </div>
-
-          <div className="certificate-card">
-
-            <span className="certificate-category">
-              KUBERNETES
-            </span>
-
-            <h3>Kubernetes From 10000 Feet</h3>
-
-            <p>CoDeKu DevOps Academy</p>
-
-            <a
-              href="/certificates/kubernetes-fundamentals.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View Certificate ↗
-            </a>
-
-          </div>
-
-        </div>
-
-      </section>
+      <Certifications />
 
       {/* Leadership Section */}
 

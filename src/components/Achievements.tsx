@@ -14,12 +14,6 @@ const achievements = [
       "Secured first place in the third-year category of UvaXtreme 2.0, demonstrating algorithmic problem-solving, teamwork, and time management.",
     organizer:
       "IEEE Computer Society – UWU Student Branch Chapter",
-    skills: [
-      "Data Structures",
-      "Algorithms",
-      "Problem-solving",
-      "Teamwork",
-    ],
     winner: true,
   },
   {
@@ -32,11 +26,6 @@ const achievements = [
     description:
       "Participated in the global competitive programming competition, gaining experience in algorithmic challenges and collaborative problem-solving.",
     organizer: "IEEE",
-    skills: [
-      "Competitive Programming",
-      "Problem-solving",
-      "Teamwork",
-    ],
     winner: false,
   },
 ];
@@ -151,12 +140,6 @@ export default function Achievements() {
               <p className="achievement-description">
                 {achievement.description}
               </p>
-
-              <div className="achievement-skills">
-                {achievement.skills.map((skill) => (
-                  <span key={skill}>{skill}</span>
-                ))}
-              </div>
 
               <p className="achievement-organizer">
                 Organized by {achievement.organizer}
