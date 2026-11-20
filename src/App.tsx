@@ -1,8 +1,23 @@
 
+import { useState } from 'react'
 import './App.css'
 import Leadership from './components/Leadership'
+import Achievements from './components/Achievements'
 
 function App() {
+  const [copyStatus, setCopyStatus] = useState('')
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(
+        'paramih36@gmail.com'
+      )
+      setCopyStatus('Email copied!')
+    } catch {
+      setCopyStatus('Please copy the address manually.')
+    }
+  }
+
   return (
     <div className="portfolio">
 
@@ -24,6 +39,7 @@ function App() {
           <a href="#projects">Projects</a>
           <a href="#certifications">Certifications</a>
           <a href="#leadership">Leadership</a>
+          <a href="#achievements">Achievements</a>
           <a href="#contact">Contact</a>
         </div>
 
@@ -96,7 +112,6 @@ function App() {
 
         <div className="about-content">
 
-          {/* Left Side - About Me Description */}
           <div className="about-text">
 
             <p>
@@ -115,7 +130,7 @@ function App() {
 
           </div>
 
-          {/* Right Side - Education Card */}
+          {/* Education Card */}
           <div className="education-info">
 
             <div className="education-header">
@@ -143,7 +158,7 @@ function App() {
             </div>
 
             <h4 className="education-degree">
-              BSc in Industrial Information Technology
+              BSc (Hons) in Industrial Information Technology
             </h4>
 
             <p className="education-university">
@@ -280,6 +295,9 @@ function App() {
       {/* Leadership & Engagement Section */}
       <Leadership />
 
+      {/* Achievements & Competitions Section */}
+      <Achievements />
+
       {/* Contact Section */}
       <section id="contact" className="contact-section">
 
@@ -300,13 +318,50 @@ function App() {
         <div className="contact-links">
 
           {/* Email */}
-          <a
-            href="mailto:paramih36@gmail.com"
-            className="contact-card"
-          >
-            <span className="contact-icon">✉</span>
-            <span>Email </span>
-          </a>
+          <div className="contact-card email-card">
+
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=paramih36%40gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="email-main-link"
+            >
+              <span className="contact-icon">✉</span>
+              <span>Email</span>
+              <span className="email-address">
+                paramih36@gmail.com
+              </span>
+            </a>
+
+            <div className="email-actions">
+
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=paramih36%40gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="email-action-button"
+              >
+                Send Email ↗
+              </a>
+
+              <button
+                type="button"
+                className="email-action-button"
+                onClick={copyEmail}
+              >
+                Copy
+              </button>
+
+            </div>
+
+            <span
+              className="copy-status"
+              role="status"
+            >
+              {copyStatus}
+            </span>
+
+          </div>
 
           {/* GitHub */}
           <a
@@ -330,15 +385,42 @@ function App() {
             <span>LinkedIn</span>
           </a>
 
-          {/* HackerRank */}
+          {/* Medium */}
           <a
-            href="https://www.hackerrank.com/parami36"
+            href="https://medium.com/@paramih36"
             target="_blank"
             rel="noopener noreferrer"
             className="contact-card"
           >
-            <span className="contact-icon">{"</>"}</span>
-            <span>HackerRank</span>
+            <span className="contact-icon">
+              <svg
+                width="29"
+                height="29"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <ellipse
+                  cx="6"
+                  cy="12"
+                  rx="6"
+                  ry="6"
+                />
+                <ellipse
+                  cx="16"
+                  cy="12"
+                  rx="3.5"
+                  ry="5.8"
+                />
+                <ellipse
+                  cx="22.4"
+                  cy="12"
+                  rx="1.3"
+                  ry="5.3"
+                />
+              </svg>
+            </span>
+            <span>Medium</span>
           </a>
 
         </div>
@@ -349,7 +431,6 @@ function App() {
       <footer className="footer">
         <p>
           © {new Date().getFullYear()} Parami Gunasekara.
-          Built with React & TypeScript.
         </p>
       </footer>
 

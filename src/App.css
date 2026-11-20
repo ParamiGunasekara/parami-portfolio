@@ -17,17 +17,31 @@ html {
   scroll-behavior: smooth;
 }
 
+.portfolio > main[id],
+.portfolio > section[id] {
+  scroll-margin-top: 100px;
+}
+
 
 /* =========================================
-   NAVIGATION BAR
+   STICKY NAVIGATION BAR
 ========================================= */
 
 .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 28px 8%;
+  padding: 18px 5%;
   gap: 25px;
+  background: rgba(17, 16, 24, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
 }
 
 .navbar .logo {
@@ -73,7 +87,8 @@ html {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: clamp(12px, 1.6vw, 26px);
+  min-width: 0;
 }
 
 .nav-links a {
@@ -81,6 +96,7 @@ html {
   color: #c4bfd0;
   font-size: 14px;
   text-decoration: none;
+  white-space: nowrap;
   transition: color 0.3s ease;
 }
 
@@ -205,7 +221,9 @@ html {
 }
 
 
-/* Profile Photo */
+/* =========================================
+   PROFILE PHOTO
+========================================= */
 
 .hero-image-container {
   flex-shrink: 0;
@@ -291,7 +309,9 @@ html {
 }
 
 
-/* Education Card */
+/* =========================================
+   EDUCATION CARD
+========================================= */
 
 .education-info {
   position: relative;
@@ -533,6 +553,7 @@ html {
 .contact-links {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
   gap: 18px;
 }
 
@@ -541,6 +562,8 @@ html {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  min-width: 0;
+  box-sizing: border-box;
   gap: 15px;
   padding: 30px 15px;
   background: #1d1a27;
@@ -579,6 +602,77 @@ html {
 .contact-card:hover .contact-icon {
   transform: translateY(-3px);
   background: #493560;
+}
+
+
+/* =========================================
+   EMAIL CONTACT CARD
+========================================= */
+
+.email-card {
+  gap: 10px;
+  padding: 22px 12px;
+}
+
+.email-main-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #f5f3ff;
+  text-decoration: none;
+  max-width: 100%;
+}
+
+.email-address {
+  color: #a7a1b4;
+  font-size: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.email-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.email-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+  background: rgba(167, 139, 250, 0.08);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 6px;
+  color: #c4b5fd;
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.email-action-button:hover {
+  background: rgba(167, 139, 250, 0.2);
+  border-color: #a78bfa;
+}
+
+.email-action-button:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+.copy-status {
+  color: #c4bfd0;
+  font-size: 11px;
+  min-height: 16px;
+  text-align: center;
 }
 
 
@@ -652,7 +746,8 @@ html {
    KEYBOARD ACCESSIBILITY
 ========================================= */
 
-.portfolio a:focus-visible {
+.portfolio a:focus-visible,
+.portfolio button:focus-visible {
   outline: 2px solid #c4b5fd;
   outline-offset: 5px;
 }
@@ -665,13 +760,23 @@ html {
 @media (max-width: 1100px) {
 
   .navbar {
-    padding: 25px 6%;
+    padding: 16px 4%;
+    gap: 18px;
   }
 
   .nav-links {
-    gap: 18px;
+    gap: 16px;
     flex-wrap: wrap;
     justify-content: center;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .portfolio > main[id],
+  .portfolio > section[id] {
+    scroll-margin-top: 125px;
   }
 
   .hero {
@@ -679,7 +784,12 @@ html {
     padding-left: 8%;
     padding-right: 8%;
   }
+
+  .contact-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
+
 
 @media (max-width: 900px) {
 
@@ -726,17 +836,33 @@ html {
 @media (max-width: 768px) {
 
   .navbar {
-    flex-wrap: wrap;
+    flex-direction: column;
+    flex-wrap: nowrap;
     justify-content: center;
-    gap: 20px;
-    padding: 22px 6%;
+    gap: 12px;
+    padding: 12px 5%;
   }
 
   .nav-links {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
+    width: 100%;
+    box-sizing: border-box;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 18px;
+    padding: 8px 2px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #493856 transparent;
+  }
+
+  .nav-links a {
+    flex-shrink: 0;
+  }
+
+  .portfolio > main[id],
+  .portfolio > section[id] {
+    scroll-margin-top: 140px;
   }
 
   .hero {
@@ -772,11 +898,8 @@ html {
   }
 }
 
-@media (max-width: 480px) {
 
-  .navbar {
-    flex-direction: column;
-  }
+@media (max-width: 480px) {
 
   .navbar .logo {
     font-size: 21px;
@@ -858,7 +981,16 @@ html {
   .primary-button,
   .secondary-button,
   .hero-image-container,
-  .nav-links a::after {
+  .nav-links a::after,
+  .email-action-button {
     transition: none !important;
+  }
+
+  .education-info:hover,
+  .skill-card:hover,
+  .certificate-card:hover,
+  .contact-card:hover,
+  .hero-image-container:hover {
+    transform: none;
   }
 }
