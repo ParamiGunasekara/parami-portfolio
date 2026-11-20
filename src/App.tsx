@@ -1,12 +1,20 @@
 
 import './App.css'
+import Leadership from './components/Leadership'
 
 function App() {
   return (
     <div className="portfolio">
+
+      {/* Navigation Bar */}
       <nav className="navbar">
+
         <a href="#home" className="logo">
-          PG<span>.</span>
+          <span className="logo-symbol">{">_"}</span>
+
+          <span className="logo-name">
+            parami<span>.dev</span>
+          </span>
         </a>
 
         <div className="nav-links">
@@ -14,98 +22,160 @@ function App() {
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#leadership">Leadership</a>
           <a href="#contact">Contact</a>
         </div>
+
       </nav>
 
-     
-<main id="home" className="hero">
-  <div className="hero-content">
-    <p className="greeting">HELLO, I'M</p>
+      {/* Hero Section */}
+      <main id="home" className="hero">
 
-    <h1>
-      Parami <span>Gunasekara.</span>
-    </h1>
+        <div className="hero-content">
 
-    <h2>
-      Industrial IT Undergraduate
-      <br />
-      DevOps & Cloud Enthusiast
-    </h2>
+          <p className="greeting">HELLO, I'M</p>
 
-    <p className="hero-description">
-      Passionate about cloud technologies, automation,
-      and building reliable systems. Currently learning
-      and exploring the world of DevOps.
-    </p>
+          <h1>
+            Parami <span>Gunasekara.</span>
+          </h1>
 
-    <div className="hero-buttons">
-      <a href="#skills" className="primary-button">
-        Explore My Skills
-      </a>
+          <h2>
+            IIT Undergraduate
+            <br />
+            DevOps & Cloud Enthusiast
+          </h2>
 
-      <a
-        href="https://github.com/ParamiGunasekara"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="secondary-button"
-      >
-        GitHub Profile
-      </a>
-    </div>
-  </div>
+          <p className="hero-description">
+            Passionate about cloud technologies, automation,
+            and building reliable systems. Currently learning
+            and exploring the world of DevOps.
+          </p>
 
-  <div className="hero-image-container">
-    <img
-      src="/images/profile.jpeg"
-      alt="Parami Gunasekara"
-      className="hero-image"
-    />
-  </div>
-</main>
+          <div className="hero-buttons">
 
-      
+            <a
+              href="#skills"
+              className="primary-button"
+            >
+              Explore My Skills
+            </a>
+
+            <a
+              href="https://github.com/ParamiGunasekara"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="secondary-button"
+            >
+              GitHub Profile
+            </a>
+
+          </div>
+        </div>
+
+        <div className="hero-image-container">
+          <img
+            src="/images/profile.jpeg"
+            alt="Parami Gunasekara"
+            className="hero-image"
+          />
+        </div>
+
+      </main>
+
       {/* About Me Section */}
       <section id="about" className="about-section">
-        <p className="section-label">GET TO KNOW ME</p>
+
+        <p className="section-label">
+          GET TO KNOW ME
+        </p>
+
         <h2 className="section-title">
           About <span>Me.</span>
         </h2>
 
         <div className="about-content">
-          <p>
-            I'm an Industrial Information Technology
-            undergraduate at Uva Wellassa University of
-            Sri Lanka, with an interest in DevOps and
-            cloud technologies.
-          </p>
 
-          <p>
-            I'm currently learning about automation,
-            containerization, CI/CD, and cloud
-            infrastructure while developing my
-            technical and problem-solving skills.
-          </p>
+          {/* Left Side - About Me Description */}
+          <div className="about-text">
 
-          <div className="education-info">
-            <h3>Education</h3>
             <p>
-              BSc in Industrial Information Technology
+              I'm an Industrial Information Technology
+              undergraduate at Uva Wellassa University of
+              Sri Lanka, with an interest in DevOps and
+              cloud technologies.
             </p>
-            <p>Uva Wellassa University of Sri Lanka</p>
-            <p>Expected Graduation: 2027</p>
+
+            <p>
+              I'm currently learning about automation,
+              containerization, CI/CD, and cloud
+              infrastructure while developing my
+              technical and problem-solving skills.
+            </p>
+
           </div>
+
+          {/* Right Side - Education Card */}
+          <div className="education-info">
+
+            <div className="education-header">
+
+              <div className="education-icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M22 10L12 5L2 10L12 15L22 10Z" />
+                  <path d="M6 12V17C9 20 15 20 18 17V12" />
+                  <path d="M22 10V16" />
+                </svg>
+              </div>
+
+              <h3>Education</h3>
+
+            </div>
+
+            <h4 className="education-degree">
+              BSc in Industrial Information Technology
+            </h4>
+
+            <p className="education-university">
+              Uva Wellassa University of Sri Lanka
+            </p>
+
+            <div className="education-divider"></div>
+
+            <div className="education-graduation">
+              <span>Expected Graduation</span>
+              <strong>2027</strong>
+            </div>
+
+          </div>
+
         </div>
+
       </section>
 
       {/* Skills Section */}
       <section id="skills" className="skills-section">
-        <p className="section-label">WHAT I'M LEARNING</p>
+
+        <p className="section-label">
+          WHAT I'M LEARNING
+        </p>
+
         <h2 className="section-title">
           Technical <span>Skills.</span>
         </h2>
 
         <div className="skills-grid">
+
           {[
             'Linux',
             'Docker',
@@ -119,120 +189,169 @@ function App() {
             'PHP',
             'SQL & Databases',
           ].map((skill) => (
+
             <div className="skill-card" key={skill}>
               <span className="skill-dot"></span>
               {skill}
             </div>
+
           ))}
+
         </div>
+
       </section>
 
-{/* Certifications Section */}
-<section id="certifications" className="certifications-section">
-  <p className="section-label">MY LEARNING JOURNEY</p>
-
-  <h2 className="section-title">
-    My <span>Certifications.</span>
-  </h2>
-
-  <div className="certifications-grid">
-    <div className="certificate-card">
-      <p className="certificate-category">DEVOPS</p>
-      <h3>DevOps Foundations: Microservices</h3>
-      <p className="certificate-provider">LinkedIn Learning</p>
-      <p className="certificate-date">July 2026</p>
-
-      <a
-        href="/certificates/devops-microservices.pdf"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="certificate-button"
+      {/* Certifications Section */}
+      <section
+        id="certifications"
+        className="certifications-section"
       >
-        View Certificate ↗
-      </a>
-    </div>
 
-    <div className="certificate-card">
-      <p className="certificate-category">KUBERNETES</p>
-      <h3>Kubernetes From 10000 Feet</h3>
-      <p className="certificate-provider">
-        CoDeKu DevOps Academy
-      </p>
+        <p className="section-label">
+          MY LEARNING JOURNEY
+        </p>
 
-      <a
-        href="/certificates/kubernetes-fundamentals.pdf"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="certificate-button"
-      >
-        View Certificate ↗
-      </a>
-    </div>
-  </div>
-</section>
+        <h2 className="section-title">
+          My <span>Certifications.</span>
+        </h2>
 
-{/* Contact Section */}
-<section id="contact" className="contact-section">
-  <p className="section-label">LET'S CONNECT</p>
+        <div className="certifications-grid">
 
-  <h2 className="section-title">
-    Get In <span>Touch.</span>
-  </h2>
+          {/* Microservices Certificate */}
+          <div className="certificate-card">
 
-  <p className="contact-description">
-    I'm always interested in learning opportunities,
-    collaborations, and connecting with people in
-    technology. Feel free to reach out!
-  </p>
+            <p className="certificate-category">
+              DEVOPS
+            </p>
 
-  <div className="contact-links">
-    <a
-      href="mailto:paramih36@gmail.com"
-      className="contact-card"
-    >
-      <span className="contact-icon">✉</span>
-      <span>Email Me</span>
-    </a>
+            <h3>
+              DevOps Foundations: Microservices
+            </h3>
 
-    <a
-      href="https://github.com/ParamiGunasekara"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="contact-card"
-    >
-      <span className="contact-icon">⌘</span>
-      <span>GitHub</span>
-    </a>
+            <p className="certificate-provider">
+              LinkedIn Learning
+            </p>
 
-    <a
-      href="https://www.linkedin.com/in/hansikaparami"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="contact-card"
-    >
-      <span className="contact-icon">in</span>
-      <span>LinkedIn</span>
-    </a>
+            <p className="certificate-date">
+              July 2026
+            </p>
 
-    <a
-      href="https://www.hackerrank.com/parami36"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="contact-card"
-    >
-      <span className="contact-icon">{"</>"}</span>
-      <span>HackerRank</span>
-    </a>
-  </div>
-</section>
+            <a
+              href="/certificates/devops-microservices.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="certificate-button"
+            >
+              View Certificate ↗
+            </a>
 
-{/* Footer */}
-<footer className="footer">
-  <p>
-    © {new Date().getFullYear()} Parami Gunasekara.
-    Built with React & TypeScript.
-  </p>
-</footer>
+          </div>
+
+          {/* Kubernetes Certificate */}
+          <div className="certificate-card">
+
+            <p className="certificate-category">
+              KUBERNETES
+            </p>
+
+            <h3>
+              Kubernetes From 10000 Feet
+            </h3>
+
+            <p className="certificate-provider">
+              CoDeKu DevOps Academy
+            </p>
+
+            <a
+              href="/certificates/kubernetes-fundamentals.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="certificate-button"
+            >
+              View Certificate ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* Leadership & Engagement Section */}
+      <Leadership />
+
+      {/* Contact Section */}
+      <section id="contact" className="contact-section">
+
+        <p className="section-label">
+          LET'S CONNECT
+        </p>
+
+        <h2 className="section-title">
+          Get In <span>Touch.</span>
+        </h2>
+
+        <p className="contact-description">
+          I'm always interested in learning opportunities,
+          collaborations, and connecting with people in
+          technology. Feel free to reach out!
+        </p>
+
+        <div className="contact-links">
+
+          {/* Email */}
+          <a
+            href="mailto:paramih36@gmail.com"
+            className="contact-card"
+          >
+            <span className="contact-icon">✉</span>
+            <span>Email </span>
+          </a>
+
+          {/* GitHub */}
+          <a
+            href="https://github.com/ParamiGunasekara"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="contact-card"
+          >
+            <span className="contact-icon">⌘</span>
+            <span>GitHub</span>
+          </a>
+
+          {/* LinkedIn */}
+          <a
+            href="https://www.linkedin.com/in/hansikaparami"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="contact-card"
+          >
+            <span className="contact-icon">in</span>
+            <span>LinkedIn</span>
+          </a>
+
+          {/* HackerRank */}
+          <a
+            href="https://www.hackerrank.com/parami36"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="contact-card"
+          >
+            <span className="contact-icon">{"</>"}</span>
+            <span>HackerRank</span>
+          </a>
+
+        </div>
+
+      </section>
+
+      {/* Footer */}
+      <footer className="footer">
+        <p>
+          © {new Date().getFullYear()} Parami Gunasekara.
+          Built with React & TypeScript.
+        </p>
+      </footer>
 
     </div>
   )
