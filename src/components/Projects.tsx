@@ -1,12 +1,116 @@
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { projects } from './projectsData'
+import type { Project } from './projectsData'
 import './Projects.css'
 
-function Projects() {
-  const [activeProject, setActiveProject] = useState(0)
+function GitHubIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.46 3.09-1.15 3.09-1.15.62 1.55.23 2.7.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z" />
+    </svg>
+  )
+}
 
-  const project = projects[activeProject]
+function ArrowIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="17"
+      height="17"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7 17 17 7M7 7h10v10" />
+    </svg>
+  )
+}
+
+function ProjectIcon({ id }: { id: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="25"
+      height="25"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {id === 'taskflow' ? (
+        <>
+          <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+          <path d="m3 12 9 5 9-5" />
+          <path d="m3 16 9 5 9-5" />
+        </>
+      ) : id === 'springboot-cicd' ? (
+        <>
+          <rect x="3" y="3" width="6" height="6" rx="1" />
+          <rect x="15" y="15" width="6" height="6" rx="1" />
+          <path d="M6 9v9h9M15 6h6M18 3v6" />
+        </>
+      ) : id === 'linux-toolkit' ? (
+        <>
+          <rect x="3" y="3" width="18" height="7" rx="2" />
+          <rect x="3" y="14" width="18" height="7" rx="2" />
+          <path d="M7 6.5h.01M7 17.5h.01M12 6.5h5M12 17.5h5" />
+        </>
+      ) : id === 'linux-python-lab' ? (
+        <>
+          <path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16" />
+        </>
+      ) : (
+        <>
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M3 9h18M8 9v11" />
+        </>
+      )}
+    </svg>
+  )
+}
+
+function ProjectStatus({ status }: { status: Project['status'] }) {
+  const statusClass =
+    status === 'Deployed'
+      ? 'deployed'
+      : status === 'In Development'
+      ? 'development'
+      : 'implemented'
+
+  return (
+    <span className={`project-status ${statusClass}`}>
+      <span className="project-status-dot" />
+      {status}
+    </span>
+  )
+}
+
+function Projects() {
+  const [selectedProject, setSelectedProject] =
+    useState<Project | null>(null)
+
+  const dialogRef = useRef<HTMLDialogElement>(null)
+
+  function openProject(project: Project) {
+    setSelectedProject(project)
+    dialogRef.current?.showModal()
+  }
+
+  function closeProject() {
+    dialogRef.current?.close()
+  }
 
   return (
     <section id="projects" className="project-section">
@@ -16,298 +120,216 @@ function Projects() {
       </p>
 
       <h2 className="section-title">
-        My Project <span>Workspace.</span>
+        My <span>Projects.</span>
       </h2>
 
-      <div className="project-workspace">
+      <p className="project-section-description">
+        Exploring DevOps, cloud infrastructure, automation,
+        and application deployment through hands-on projects.
+      </p>
 
-        {/* Window title bar */}
+      <div className="project-card-grid">
 
-        <div className="workspace-titlebar">
+        {projects.map((project) => (
+          <article
+            key={project.id}
+            className="minimal-project-card"
+          >
 
-          <div className="workspace-window-dots">
-            <span className="window-dot red" />
-            <span className="window-dot yellow" />
-            <span className="window-dot green" />
-          </div>
+            <div className="project-card-top">
 
-          <span className="workspace-window-title">
-            Project Workspace
-          </span>
+              <div className="project-card-icon">
+                <ProjectIcon id={project.id} />
+              </div>
 
-          <span className="workspace-window-icon">
-            {'>_'}
-          </span>
+              <ProjectStatus status={project.status} />
 
-        </div>
-
-        <div className="workspace-main">
-
-          {/* Project Explorer */}
-
-          <aside className="workspace-sidebar">
-
-            <p className="workspace-sidebar-title">
-              EXPLORER
-            </p>
-
-            <div className="workspace-folder-heading">
-              <span>⌄</span>
-              PROJECTS
             </div>
 
-            <div className="workspace-project-list">
+            <p className="project-card-category">
+              {project.category}
+            </p>
 
-              {projects.map((item, index) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`workspace-project-item ${
-                    activeProject === index ? 'active' : ''
-                  }`}
-                  onClick={() => setActiveProject(index)}
-                  aria-pressed={activeProject === index}
-                  aria-controls="workspace-project-details"
+            <h3 className="project-card-name">
+              {project.name}
+            </h3>
+
+            <p className="project-card-description">
+              {project.description}
+            </p>
+
+            <div className="project-card-technologies">
+
+              {project.technologies.slice(0, 4).map((technology) => (
+                <span
+                  key={technology}
+                  className="project-tech-tag"
                 >
+                  {technology}
+                </span>
+              ))}
 
-                  <svg
-                    className="workspace-folder-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 7V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
-                    {activeProject === index && (
-                      <path d="M3 10h18" />
-                    )}
-                  </svg>
+              {project.technologies.length > 4 && (
+                <span className="project-tech-tag">
+                  +{project.technologies.length - 4}
+                </span>
+              )}
 
-                  <span>{item.name}</span>
+            </div>
 
-                </button>
+            <div className="project-card-footer">
+
+              <button
+                type="button"
+                className="project-view-button"
+                onClick={() => openProject(project)}
+                aria-haspopup="dialog"
+              >
+                View Project
+                <ArrowIcon />
+              </button>
+
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-github-link"
+                  aria-label={`View ${project.name} on GitHub`}
+                  title="View GitHub Repository"
+                >
+                  <GitHubIcon />
+                </a>
+              )}
+
+            </div>
+
+          </article>
+        ))}
+
+      </div>
+
+      {/* Project Details Popup */}
+
+      <dialog
+        ref={dialogRef}
+        className="project-details-dialog"
+        aria-labelledby="project-dialog-title"
+        onClose={() => setSelectedProject(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            closeProject()
+          }
+        }}
+      >
+
+        {selectedProject && (
+          <div className="project-dialog-content">
+
+            <button
+              type="button"
+              className="project-dialog-close"
+              onClick={closeProject}
+              aria-label="Close project details"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
+
+            <div className="project-dialog-header">
+
+              <div className="project-card-icon">
+                <ProjectIcon id={selectedProject.id} />
+              </div>
+
+              <ProjectStatus status={selectedProject.status} />
+
+            </div>
+
+            <p className="project-card-category">
+              {selectedProject.category}
+            </p>
+
+            <h3 id="project-dialog-title">
+              {selectedProject.name}
+            </h3>
+
+            <p className="project-dialog-description">
+              {selectedProject.description}
+            </p>
+
+            <div className="project-dialog-divider" />
+
+            <h4>Key Features</h4>
+
+            <ul className="project-dialog-features">
+
+              {selectedProject.features.map((feature) => (
+                <li key={feature}>
+                  {feature}
+                </li>
+              ))}
+
+            </ul>
+
+            <h4>Technologies</h4>
+
+            <div className="project-dialog-technologies">
+
+              {selectedProject.technologies.map((technology) => (
+                <span
+                  key={technology}
+                  className="project-tech-tag"
+                >
+                  {technology}
+                </span>
               ))}
 
             </div>
 
-          </aside>
+            <div className="project-dialog-actions">
 
-          {/* README Editor */}
+              {selectedProject.github && (
+                <a
+                  href={selectedProject.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-repository-button"
+                >
+                  <GitHubIcon />
+                  View Repository
+                  <ArrowIcon />
+                </a>
+              )}
 
-          <div className="workspace-editor">
-
-            <div className="workspace-editor-tabs">
-
-              <div className="workspace-editor-tab">
-                <span className="markdown-icon">M↓</span>
-                README.md
-              </div>
+              {selectedProject.live && (
+                <a
+                  href={selectedProject.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-live-button"
+                >
+                  Live Website
+                  <ArrowIcon />
+                </a>
+              )}
 
             </div>
 
-            <div className="workspace-breadcrumb">
-              projects
-              <span> / </span>
-              {project.folder}
-              <span> / </span>
-              README.md
-            </div>
-
-            <article
-              id="workspace-project-details"
-              className="workspace-project-content"
-            >
-
-              <div
-                key={project.id}
-                className="workspace-project-preview"
-              >
-
-                <div className="workspace-project-meta">
-
-                  <span className="workspace-category">
-                    {project.category}
-                  </span>
-
-                  <span
-                    className={`workspace-status ${
-                      project.status === 'Deployed'
-                        ? 'deployed'
-                        : project.status === 'In Development'
-                        ? 'development'
-                        : 'implemented'
-                    }`}
-                  >
-                    <span className="workspace-status-dot" />
-                    {project.status}
-                  </span>
-
-                </div>
-
-                <h3 className="workspace-project-name">
-                  {project.name}
-                </h3>
-
-                <p className="workspace-description">
-                  {project.description}
-                </p>
-
-                <div className="workspace-content-divider" />
-
-                <h4 className="workspace-content-heading">
-                  <span>##</span> Key Features
-                </h4>
-
-                <ul className="workspace-features">
-
-                  {project.features.map((feature) => (
-                    <li key={feature}>
-                      <span aria-hidden="true">›</span>
-                      {feature}
-                    </li>
-                  ))}
-
-                </ul>
-
-                <h4 className="workspace-content-heading">
-                  <span>##</span> Technologies
-                </h4>
-
-                <div className="workspace-technologies">
-
-                  {project.technologies.map((technology) => (
-                    <span
-                      key={technology}
-                      className="workspace-tech-tag"
-                    >
-                      {technology}
-                    </span>
-                  ))}
-
-                </div>
-
-                <div className="workspace-project-actions">
-
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="workspace-source-button"
-                    >
-
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="17"
-                        height="17"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.46 3.09-1.15 3.09-1.15.62 1.55.23 2.7.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z" />
-                      </svg>
-
-                      View Repository ↗
-
-                    </a>
-                  )}
-
-                  {project.live && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="workspace-live-button"
-                    >
-                      Live Website ↗
-                    </a>
-                  )}
-
-                  {!project.github && (
-                    <span className="workspace-repo-note">
-                      Repository link not available yet
-                    </span>
-                  )}
-
-                </div>
-
-              </div>
-
-            </article>
-
           </div>
+        )}
 
-        </div>
-
-        {/* Decorative Terminal Preview */}
-
-        <div className="workspace-terminal">
-
-          <div className="workspace-terminal-header">
-            TERMINAL — PREVIEW
-          </div>
-
-          <div className="workspace-terminal-body">
-
-            <p>
-              <span className="workspace-terminal-user">
-                parami@portfolio
-              </span>
-
-              <span className="workspace-terminal-path">
-                :~/projects$
-              </span>
-
-              {' '}cd {project.folder}
-            </p>
-
-            <p>
-              <span className="workspace-terminal-prompt">
-                $
-              </span>
-
-              {' '}cat README.md
-
-              <span className="workspace-terminal-cursor" />
-
-            </p>
-
-          </div>
-
-        </div>
-
-        {/* Bottom Status Bar */}
-
-        <div className="workspace-statusbar">
-
-          <div className="workspace-statusbar-left">
-            <svg
-              viewBox="0 0 24 24"
-              width="14"
-              height="14"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              aria-hidden="true"
-            >
-              <circle cx="6" cy="5" r="2" />
-              <circle cx="6" cy="19" r="2" />
-              <circle cx="18" cy="5" r="2" />
-              <path d="M6 7v10M18 7c0 6-4 6-12 6" />
-            </svg>
-
-            <span>main</span>
-          </div>
-
-          <span className="workspace-project-count">
-            {activeProject + 1} of {projects.length} projects
-          </span>
-
-          <span>Markdown</span>
-
-        </div>
-
-      </div>
+      </dialog>
 
     </section>
   )
