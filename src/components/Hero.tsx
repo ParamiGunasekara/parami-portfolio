@@ -3,32 +3,61 @@ import './Hero.css'
 
 function Hero() {
   return (
-    <main id="home" className="minimal-hero">
+    <main id="home" className="centered-hero">
 
-      <div className="minimal-hero-content">
+      {/* Background effects */}
+      <div className="hero-background-glow" aria-hidden="true" />
 
-        <div className="minimal-hero-greeting">
-          <span className="greeting-line" />
-          HELLO, I'M
+      {/* Profile photo and orbital rings */}
+      <div className="centered-hero-visual">
+
+        <div className="hero-orbit orbit-one" aria-hidden="true">
+          <span className="orbit-dot" />
         </div>
 
-        <h1 className="minimal-hero-name">
+        <div className="hero-orbit orbit-two" aria-hidden="true">
+          <span className="orbit-dot" />
+        </div>
+
+        <div className="hero-orbit orbit-three" aria-hidden="true">
+          <span className="orbit-dot" />
+        </div>
+
+        <div className="centered-photo-frame">
+          <img
+            src="/images/profile.jpeg"
+            alt="Parami Gunasekara"
+            className="centered-hero-photo"
+          />
+        </div>
+
+      </div>
+
+      {/* Personal information */}
+      <div className="centered-hero-content">
+
+        <div className="centered-hero-greeting">
+          <span />
+          HELLO, I'M
+          <span />
+        </div>
+
+        <h1 className="centered-hero-name">
           Parami Gunasekara<span>.</span>
         </h1>
 
-        <h2 className="minimal-professional-title">
-          DevOps &amp; Cloud
-          <br />
-          Enthusiast.
+        <h2 className="centered-professional-title">
+          DevOps &amp; Cloud <span>Enthusiast.</span>
         </h2>
 
-        <div className="minimal-education">
+        {/* Education */}
+        <div className="centered-education">
 
-          <p className="minimal-degree">
+          <p className="centered-degree">
             Industrial Information Technology Undergraduate
           </p>
 
-          <div className="minimal-university">
+          <div className="centered-university">
 
             <svg
               width="19"
@@ -54,28 +83,55 @@ function Hero() {
 
         </div>
 
-        <div className="minimal-hero-divider" />
+        <div className="centered-hero-divider" />
 
-        <p className="minimal-hero-description">
+        <p className="centered-hero-description">
           Exploring cloud infrastructure, automation
           and reliable systems through hands-on projects.
         </p>
 
-        <div className="minimal-hero-actions">
+        {/* Main action buttons */}
+        <div className="centered-hero-actions">
 
           <a
             href="#projects"
-            className="minimal-project-button"
+            className="centered-project-button"
           >
             Explore Projects
-            <span aria-hidden="true">↗</span>
+
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+
           </a>
+
+          <a
+            href="#contact"
+            className="centered-contact-button"
+          >
+            Contact Me
+          </a>
+
+        </div>
+
+        {/* Social media links */}
+        <div className="centered-social-links">
 
           <a
             href="https://github.com/ParamiGunasekara"
             target="_blank"
             rel="noopener noreferrer"
-            className="minimal-social-button"
+            className="centered-social-button"
             aria-label="GitHub Profile"
             title="GitHub Profile"
           >
@@ -98,7 +154,7 @@ function Hero() {
             href="https://www.linkedin.com/in/hansikaparami"
             target="_blank"
             rel="noopener noreferrer"
-            className="minimal-social-button"
+            className="centered-social-button"
             aria-label="LinkedIn Profile"
             title="LinkedIn Profile"
           >
@@ -113,23 +169,44 @@ function Hero() {
             </svg>
           </a>
 
+          <a
+            href="mailto:paramih36@gmail.com"
+            className="centered-social-button"
+            aria-label="Send Email"
+            title="Send Email"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+          </a>
+
         </div>
 
       </div>
 
-      <div className="minimal-hero-visual">
+      {/* Scroll indicator */}
+      <a
+        href="#about"
+        className="hero-scroll-indicator"
+        aria-label="Scroll to About section"
+      >
+        <span className="hero-scroll-mouse">
+          <span />
+        </span>
 
-        <div className="minimal-photo-frame">
-
-          <img
-            src="/images/profile.jpeg"
-            alt="Parami Gunasekara"
-            className="minimal-hero-photo"
-          />
-
-        </div>
-
-      </div>
+        <span>SCROLL TO EXPLORE</span>
+      </a>
 
     </main>
   )
